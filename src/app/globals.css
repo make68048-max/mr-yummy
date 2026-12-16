@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-arabic-display: "Alexandria", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  --font-arabic-body: "IBM Plex Sans Arabic", "Alexandria", "Segoe UI", sans-serif;
+  --font-latin-display: "Plus Jakarta Sans", "Alexandria", sans-serif;
+  --font-latin-ui: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
+
+  --color-yummy-red: #E42E1B;
+  --color-yummy-crimson: #C22212;
+  --color-yummy-soft: #FFF1EF;
+  --color-yummy-gold: #F59E0B;
+  --color-yummy-ink: #111827;
+  --color-yummy-muted: #6B7280;
+  --color-yummy-canvas: #F7F7F8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-arabic-body), var(--font-latin-ui), sans-serif;
+  background-color: #F7F7F8;
+  color: #111827;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-arabic-display), var(--font-latin-display), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-brand {
+  font-family: var(--font-latin-display), var(--font-arabic-display), sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.yummy-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(17, 24, 39, 0.07);
+  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.yummy-card:hover {
+  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.09);
+  border-color: rgba(228, 46, 27, 0.25);
+}
+
+/* Elevated Interactive Restaurant CTA Button with Glossy Sheen */
+.yummy-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #EE3B28 0%, #E42E1B 55%, #C62010 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px -5px rgba(228, 46, 27, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.yummy-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.yummy-btn-primary:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+.yummy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -5px rgba(228, 46, 27, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.03);
+}
+
+.yummy-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.yummy-btn-secondary {
+  background-color: #FFFFFF;
+  color: #111827;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.yummy-btn-secondary:hover {
+  border-color: rgba(228, 46, 27, 0.35);
+  background-color: #FFF8F7;
+  color: #E42E1B;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(17, 24, 39, 0.06);
+}
+
+.yummy-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.yummy-btn-dark {
+  background-color: #111827;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(17, 24, 39, 0.35);
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.yummy-btn-dark:hover {
+  background-color: #E42E1B;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(228, 46, 27, 0.45);
+}
+
+.yummy-btn-dark:active {
+  transform: scale(0.97);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
