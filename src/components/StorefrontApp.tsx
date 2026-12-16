@@ -26,6 +26,7 @@ import {
 import { useTranslation } from "@/lib/i18n";
 import type { Product, StorefrontPayload } from "@/lib/types";
 import { CartDrawer } from "./CartDrawer";
+import { HorizontalScrollRow } from "./HorizontalScrollRow";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { type CartEntry, ProductModal } from "./ProductModal";
 
@@ -598,7 +599,7 @@ export function StorefrontApp({ initialData }: StorefrontAppProps) {
 
       {/* 4. Visual Categories Carousel */}
       <section className="mx-auto max-w-7xl px-4 pt-7 sm:px-6">
-        <div className="no-scrollbar flex gap-3 overflow-x-auto pb-2">
+        <HorizontalScrollRow listClassName="gap-3 pb-2">
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.96 }}
@@ -664,7 +665,7 @@ export function StorefrontApp({ initialData }: StorefrontAppProps) {
               </motion.button>
             );
           })}
-        </div>
+        </HorizontalScrollRow>
       </section>
 
       {/* 5. Promotions & Coupons */}
@@ -794,7 +795,7 @@ export function StorefrontApp({ initialData }: StorefrontAppProps) {
               {t("bestSellersTitle")}
             </h2>
           </div>
-          <div className="no-scrollbar flex gap-4 overflow-x-auto pb-3">
+          <HorizontalScrollRow listClassName="gap-4 pb-3">
             {bestSellers.slice(0, 10).map((product) => {
               const disc = getProductPromoDiscount(product);
               const isJustAdded = justAddedId === product.id;
@@ -867,7 +868,7 @@ export function StorefrontApp({ initialData }: StorefrontAppProps) {
                 </motion.div>
               );
             })}
-          </div>
+          </HorizontalScrollRow>
         </motion.section>
       )}
 
@@ -901,7 +902,11 @@ export function StorefrontApp({ initialData }: StorefrontAppProps) {
         </div>
 
         {/* Sticky Animated Category Pills */}
-        <div className="no-scrollbar sticky top-[74px] z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-[#F7F7F8]/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
+        <HorizontalScrollRow
+          compact
+          className="sticky top-[74px] z-30 -mx-4 mb-6 bg-[#F7F7F8]/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6"
+          listClassName="gap-2"
+        >
           <button
             type="button"
             onClick={() => setActiveCategoryId("all")}
@@ -961,7 +966,7 @@ export function StorefrontApp({ initialData }: StorefrontAppProps) {
               </button>
             );
           })}
-        </div>
+        </HorizontalScrollRow>
 
         {/* Product Grid */}
         {groupedByCategory.length === 0 ? (
